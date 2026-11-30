@@ -4,6 +4,8 @@ Plataforma de precificação, controle de custos e fluxo de caixa simplificado p
 
 O Margem.AI ajuda o microempreendedor sem formação financeira a responder, antes de fechar uma venda, quanto realmente sobra depois de custos, taxas da maquininha e impostos. É uma aplicação web (API REST em Spring Boot + interface em React) desenvolvida como Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas do IFSP, Campus Salto.
 
+> **Versão v1 (consolidada):** este repositório reúne as entregas do MVP e da Onda 1 (PI1/PPS). A evolução contínua do projeto — incluindo a assistente conversacional **Margô** (IA), hardening de segurança/sessão e melhorias mobile/PWA — segue em [ErickHTF/margemAI-v2](https://github.com/ErickHTF/margemAI-v2).
+
 ---
 
 ## Navegação Rápida e Documentação
@@ -143,7 +145,7 @@ scripts/check.sh   # ou: scripts/check.sh backend | scripts/check.sh frontend
 
 O contrato completo está em [`backend/src/main/resources/openapi.yaml`](backend/src/main/resources/openapi.yaml) (OpenAPI 3). Ele pode ser visualizado colando o arquivo no [Swagger Editor](https://editor.swagger.io/).
 
-Recursos principais (todos sob `/v1`; exceto `auth`, `segments` e `actuator`, exigem `Authorization: Bearer <token>`):
+Recursos principais (todos sob `/v1`; exceto `auth`, `segments` e `/actuator/health`, exigem `Authorization: Bearer <token>`):
 
 `/auth` · `/me` · `/profile` · `/segments` · `/products` · `/categories` · `/costs/fixed` · `/costs/variable` · `/pricing` · `/sales` · `/accounts` · `/receivables` · `/payables` · `/reserves` · `/debts` · `/obligations` · `/dashboard/monthly-flow` · `/alerts/mei-cap` · `/settings/financial/payment-methods` · `/settings/operational`
 
@@ -171,6 +173,7 @@ Recursos principais (todos sob `/v1`; exceto `auth`, `segments` e `actuator`, ex
 ├── frontend/                     # SPA React + Vite
 │   ├── src/{components,hooks,services,utils,constants,data,security}/
 │   └── nginx.conf                # Servidor e proxy reverso usados na imagem Docker
+├── docs/                         # Requisitos (cards-requisitos.md), cobertura MEI e revisão documental
 ├── .github/workflows/            # CI, prévia de integração e release de produção
 ├── scripts/                      # check.sh, setup.sh e card (fluxo de cards, branches e commits)
 ├── shared/fixtures/              # Casos de teste compartilhados entre backend e frontend
@@ -189,7 +192,7 @@ A branch principal é a `main`: cada card do quadro gera uma branch (`feature/us
 
 ## Contexto acadêmico
 
-Projeto desenvolvido na disciplina **Projeto Integrador 1 (PI1)** do curso de **Análise e Desenvolvimento de Sistemas** do **Instituto Federal de Educação, Ciência e Tecnologia de São Paulo (IFSP) — Campus Salto**, 2026.
+Projeto desenvolvido nas disciplinas **Projeto Integrador 1 (PI1)** e **Projeto Integrador 2 (PI2)** do curso de **Análise e Desenvolvimento de Sistemas** do **Instituto Federal de Educação, Ciência e Tecnologia de São Paulo (IFSP) — Campus Salto**, 2026.
 
 ### Equipe
 
